@@ -37,6 +37,13 @@ Each phase uses a recognizable chime pattern so you always know where you are in
 * **Auto-Morph Layers (On by default):**
   When enabled, the engine smoothly glides the 3 Hemi-Sync carrier and beat layers over roughly 4 seconds whenever you enter **Prep**, **Focus 10**, **Focus 12**, or **Return to C1**—while keeping your customized **Layer Gains**, **Pink Noise Level**, and **Noise Warmth** intact.
   * *Note:* While Auto-Morph is active during a session, it takes over beat transitions from the manual **Entrainment Ramp**. Turn **Auto-Morph Layers** off if you want the cues to play as pure time markers over a fixed custom preset.
+* **Cue Delivery Mode (v2.0):**
+  * **Chimes Only (Default):** Pure non-verbal melodic chimes for silent self-guided sessions.
+  * **Chime + Voice:** Plays the phase's melodic chime, then begins the calm Extended Guided spoken prompt 1.0 second later.
+  * **Voice Only:** Plays the pre-rendered spoken prompt directly on each phase boundary with zero chimes.
+* **Voice Level & Bed Auto-Ducking:**
+  * Spoken cues play as strictly **mono** audio routed through a warm `5.5 kHz` IEM sibilance filter directly into the master volume bus—bypassing the stereo binaural merger so L/R entrainment isolation is never disturbed.
+  * While the voice speaks, the binaural + pink noise bed softly dips (`1.0 → 0.72` over `0.4 s`) and rises back smoothly (`0.8 s`) afterward.
 * **Cue Tone Timbre:**
   * **Warm Bell Chime:** Clean, low-pass filtered chime with a gentle decay (best default for most IEMs).
   * **Harmonic Singing Bowl:** Longer, meditative swell with a soft fifth overtone.
@@ -44,7 +51,7 @@ Each phase uses a recognizable chime pattern so you always know where you are in
 * **Customizing & Skipping Phases:**
   * Flip any phase's **toggle switch** off to skip it (for example, turn off **Focus 12** for a dedicated Focus 10 practice).
   * Use `− / +` to change durations (`0.5m` increments up to 2 minutes, `1m` increments up to 60 minutes).
-  * Click **Next Phase →** mid-session if you finish a prep step early and want to advance immediately.
+  * Click **Next Phase →** mid-session if you finish a prep step early and want to advance immediately (any active spoken cue fades out cleanly in `0.15 s`).
   * Click **Reset Phases** anytime to restore the original 7-phase defaults.
 
 ---
@@ -52,4 +59,4 @@ Each phase uses a recognizable chime pattern so you always know where you are in
 ## Practical Tips for Smooth Sessions
 
 * **Dial in your Pink Noise & Layer Gains first:** Auto-Morph updates the *carrier and beat frequencies*, not your volume balance. If you used **Tame Low Layer (-20%)** or warmed up the Pink Noise filter for your IEMs, those comfort settings remain locked in across every phase.
-* **Click any `♪` badge on a card** to quickly remind yourself what that specific phase's chime sounds like before closing your eyes.
+* **Click any `♪` badge on a card** to preview that phase's active cue mode (chime, chime + spoken prompt, or voice only) before closing your eyes. Clicking another card immediately fades out the previous preview cleanly.

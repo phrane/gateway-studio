@@ -1,4 +1,4 @@
-const CACHE_NAME = 'gateway-studio-v2';
+const CACHE_NAME = 'gateway-studio-v3';
 const PRECACHE_URLS = [
   './',
   './index.html',
@@ -7,7 +7,14 @@ const PRECACHE_URLS = [
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/icon-maskable-512.png',
-  './icons/apple-touch-icon.png'
+  './icons/apple-touch-icon.png',
+  './audio/01_ecb.mp3',
+  './audio/02_resonant.mp3',
+  './audio/03_rebal.mp3',
+  './audio/04_affirmation.mp3',
+  './audio/05_focus10.mp3',
+  './audio/06_focus12.mp3',
+  './audio/07_return_c1.mp3'
 ];
 
 self.addEventListener('install', (event) => {
