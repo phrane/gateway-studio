@@ -20,13 +20,13 @@ Each phase uses a recognizable chime pattern so you always know where you are in
 
 | # | Phase | Default | Audio Marker | Pattern Meaning | Auto-Morph Hemi-Sync Shift |
 | :- | :--- | :-: | :--- | :--- | :--- |
-| **1** | **Energy Conversion Box** | 2m | `1× Chime` | Single warm tone | **Prep:** Grounded Alpha/Theta blend |
-| **2** | **Resonant Tuning** | 3m | `1× Chime` | Single warm tone | **Prep:** Holds Prep layers |
-| **3** | **Energy Balloon (REBAL)** | 2m | `1× Chime` | Single warm tone | **Prep:** Holds Prep layers |
-| **4** | **Affirmation** | 1m | `1× Chime` | Single warm tone | **Prep:** Holds Prep layers |
-| **5** | **Focus 10** | 10m | `2× Chime` | Two rising tones | **Focus 10:** `100 [1.5]`, `200 [4.0]`, `300 [4.0]` |
-| **6** | **Focus 12** | 12m | `3× Chime` | Three rising tones | **Focus 12:** `200 [4.0]`, `400 [10.0]`, `500 [10.1]` |
-| **7** | **Return to C1** | 2m | `↑ C1 Tone` | Four-note ascending lift | **C1 Waking:** Beta-leaning lift (`12–15 Hz` beats) |
+| **1** | **Energy Conversion Box** | 2m | `1× Chime` | Single warm tone | **Prep:** Calm Theta blend (`2.5 / 5.0 / 6.0 Hz`) |
+| **2** | **Resonant Tuning** | 3m | `1× Chime` | Single warm tone | **Prep:** Holds Calm Prep layers |
+| **3** | **Energy Balloon (REBAL)** | 2m | `1× Chime` | Single warm tone | **Prep:** Holds Calm Prep layers |
+| **4** | **Affirmation** | 1m | `1× Chime` | Single warm tone | **Prep:** Holds Calm Prep layers |
+| **5** | **Focus 10** | 10m | `2× Chime` | Two rising tones | **Focus 10 (12 s glide):** `100 [1.5]`, `200 [4.0]`, `300 [4.0]` |
+| **6** | **Focus 12** | 12m | `3× Chime` | Three rising tones | **Focus 12 (25 s ascent):** `200 [4.0]`, `400 [10.0]`, `500 [10.1]` |
+| **7** | **Return to C1** | 2m | `↑ C1 Tone` | Four-note ascending lift | **C1 Waking (25 s lift):** Beta lift (`12–15 Hz` beats) |
 
 *Default total duration: **32 minutes** (all 7 phases enabled).*
 
@@ -34,20 +34,22 @@ Each phase uses a recognizable chime pattern so you always know where you are in
 
 ## Key Controls Explained
 
-* **Auto-Morph Layers (On by default):**
-  When enabled, the engine smoothly glides the 3 Hemi-Sync carrier and beat layers over roughly 4 seconds whenever you enter **Prep**, **Focus 10**, **Focus 12**, or **Return to C1**—while keeping your customized **Layer Gains**, **Pink Noise Level**, and **Noise Warmth** intact.
-  * *Note:* While Auto-Morph is active during a session, it takes over beat transitions from the manual **Entrainment Ramp**. Turn **Auto-Morph Layers** off if you want the cues to play as pure time markers over a fixed custom preset.
-* **Cue Delivery Mode (v2.0):**
-  * **Chimes Only (Default):** Pure non-verbal melodic chimes for silent self-guided sessions.
-  * **Chime + Voice:** Plays the phase's melodic chime, then begins the calm Extended Guided spoken prompt 1.0 second later.
-  * **Voice Only:** Plays the pre-rendered spoken prompt directly on each phase boundary with zero chimes.
-* **Voice Level & Bed Auto-Ducking:**
-  * Spoken cues play as strictly **mono** audio routed through a warm `5.5 kHz` IEM sibilance filter directly into the master volume bus—bypassing the stereo binaural merger so L/R entrainment isolation is never disturbed.
+* **Simple (Default) vs. Advanced View:**
+  Use the top **`Simple | Advanced`** switch anytime. **Simple** view keeps the screen serene with Standard Brainwaves, Hemi-Sync presets, and a compact **Gateway Guided Session** strip. **Advanced** view unlocks the live waveform visualizer, 3-layer carrier/beat/gain matrix, Pink Noise Warmth & Surf Swell sliders, Entrainment Ramp, and full 7-phase editor.
+* **Smooth Auto-Morph Layers (On by default):**
+  Uses a gentle cosine ease-in-out pitch curve—settling softly over **12 seconds** into **Focus 10** and climbing smoothly over **25 seconds** into **Focus 12** and **Return to C1**—while keeping your customized **Layer Gains**, **Pink Noise Level**, and **Noise Warmth** intact.
+* **Cue Delivery Mode & Dual Guide Voices (v2.1):**
+  * **Voice Only (Default):** Plays the unhurried spoken prompt directly on each phase boundary with zero chimes, defaulting to a comfortable **40%** voice level.
+  * **Chime + Voice:** Plays the phase's melodic chime, then begins the spoken prompt 1.0 second later.
+  * **Chimes Only:** Pure non-verbal melodic chimes for silent self-guided sessions.
+  * **Guide Voice:** Switch anytime between **Female · Hope** (default) and **Male · Montgomery**—both pre-rendered at a calm `0.86×` tempo with spacious breathing pauses and cached 100% offline.
+* **Voice Warmth & Bed Auto-Ducking:**
+  * Spoken cues play strictly **mono** through a warm `7.5 kHz` headphone low-pass filter directly into the master volume bus—bypassing the stereo binaural merger so L/R entrainment isolation is never disturbed.
   * While the voice speaks, the binaural + pink noise bed softly dips (`1.0 → 0.72` over `0.4 s`) and rises back smoothly (`0.8 s`) afterward.
 * **Cue Tone Timbre:**
-  * **Warm Bell Chime:** Clean, low-pass filtered chime with a gentle decay (best default for most IEMs).
+  * **Warm Bell Chime:** Clean, low-pass filtered chime with a gentle decay.
   * **Harmonic Singing Bowl:** Longer, meditative swell with a soft fifth overtone.
-  * **Soft Rounded Beep Pulse:** Minimal, short pulse with smoothed edges (closest to a classic subtle marker beep without harsh clicks).
+  * **Soft Rounded Beep Pulse:** Minimal, short pulse with smoothed edges.
 * **Customizing & Skipping Phases:**
   * Flip any phase's **toggle switch** off to skip it (for example, turn off **Focus 12** for a dedicated Focus 10 practice).
   * Use `− / +` to change durations (`0.5m` increments up to 2 minutes, `1m` increments up to 60 minutes).
@@ -58,5 +60,5 @@ Each phase uses a recognizable chime pattern so you always know where you are in
 
 ## Practical Tips for Smooth Sessions
 
-* **Dial in your Pink Noise & Layer Gains first:** Auto-Morph updates the *carrier and beat frequencies*, not your volume balance. If you used **Tame Low Layer (-20%)** or warmed up the Pink Noise filter for your IEMs, those comfort settings remain locked in across every phase.
-* **Click any `♪` badge on a card** to preview that phase's active cue mode (chime, chime + spoken prompt, or voice only) before closing your eyes. Clicking another card immediately fades out the previous preview cleanly.
+* **Over-Ear / Bluetooth Headphones:** Turn Active Noise Cancellation (ANC) off when supported (e.g. JBL 770NC) and keep phone spatial/mono audio off for cleanest stereo binaural separation.
+* **Click any `♪` badge on a card (Advanced view)** to preview that phase's active voice/chime mode before closing your eyes. Clicking another card immediately fades out the previous preview cleanly.
