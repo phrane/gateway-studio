@@ -140,8 +140,15 @@
     }
 
     /* Eyes-Closed pure-black OLED overlay transitions */
+    html.eyes-closed-blackout,
+    html.eyes-closed-blackout body {
+      background-color: #000000 !important;
+      background-image: none !important;
+    }
     #eyes-closed-overlay {
       background-color: #000000;
+      padding-top: max(2.5rem, env(safe-area-inset-top));
+      padding-bottom: max(2.5rem, env(safe-area-inset-bottom));
       touch-action: manipulation;
       -webkit-user-select: none;
       user-select: none;
@@ -3777,11 +3784,59 @@
          5C. EYES-CLOSED PURE-BLACK OLED OVERLAY CONTROLLER
       --------------------------------------------------------- */
       let eyesClosedActive = false;
+      let ecEnteredFullscreen = false;
       let ecDimTimer = null;
       let ecTickInterval = null;
       let ecHoldInterval = null;
       let ecHoldStartMs = 0;
       let ecLastExitTapMs = 0;
+
+      function setThemeColor(hex) {
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', hex);
+      }
+
+      function requestImmersiveFullscreen() {
+        const docEl = document.documentElement;
+        const reqFs = docEl.requestFullscreen || docEl.webkitRequestFullscreen;
+        if (typeof reqFs !== 'function' || document.fullscreenElement || document.webkitFullscreenElement) {
+          return;
+        }
+        try {
+          const fsPromise = reqFs.call(docEl, { navigationUI: 'hide' });
+          if (fsPromise && typeof fsPromise.then === 'function') {
+            fsPromise
+              .then(() => {
+                if (eyesClosedActive) ecEnteredFullscreen = true;
+              })
+              .catch(() => {
+                try {
+                  const fallback = reqFs.call(docEl);
+                  if (fallback && typeof fallback.then === 'function') {
+                    fallback
+                      .then(() => { if (eyesClosedActive) ecEnteredFullscreen = true; })
+                      .catch(() => {});
+                  }
+                } catch (_) {}
+              });
+          } else {
+            ecEnteredFullscreen = true;
+          }
+        } catch (_) {}
+      }
+
+      function exitImmersiveFullscreen() {
+        ecEnteredFullscreen = false;
+        const fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+        if (!fsEl) return;
+        const exitFs = document.exitFullscreen || document.webkitExitFullscreen;
+        if (typeof exitFs === 'function') {
+          try {
+            const p = exitFs.call(document);
+            if (p && typeof p.catch === 'function') p.catch(() => {});
+          } catch (_) {}
+        }
+      }
 
       function updateEyesClosedHUD() {
         const modeEl = document.getElementById('ec-mode-label');
@@ -3874,9 +3929,15 @@
         closeGuideModal();
 
         eyesClosedActive = true;
+        ecEnteredFullscreen = false;
+        document.documentElement.classList.add('eyes-closed-blackout');
+        setThemeColor('#000000');
         overlay.classList.remove('hidden', 'ec-dimmed');
         overlay.classList.add('flex');
         document.body.style.overflow = 'hidden';
+
+        // Enter immersive fullscreen on Android/Desktop to hide status bar (time, battery, signal) & browser nav bar
+        requestImmersiveFullscreen();
 
         updateEyesClosedHUD();
         peekEyesClosedHUD();
@@ -3902,6 +3963,9 @@
         }
         cancelEcHold();
 
+        exitImmersiveFullscreen();
+        document.documentElement.classList.remove('eyes-closed-blackout');
+        setThemeColor('#080a17');
         overlay.classList.add('hidden');
         overlay.classList.remove('flex', 'ec-dimmed');
         document.body.style.overflow = '';
@@ -4365,6 +4429,19 @@
             trapModalFocus(e);
           }
         });
+
+        // Sync Eyes-Closed overlay when user dismisses immersive fullscreen (Android Back or Desktop Esc)
+        const handleFullscreenChange = () => {
+          const isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+          if (isFs && eyesClosedActive) {
+            ecEnteredFullscreen = true;
+          } else if (!isFs && ecEnteredFullscreen && eyesClosedActive) {
+            ecEnteredFullscreen = false;
+            exitEyesClosedMode();
+          }
+        };
+        document.addEventListener('fullscreenchange', handleFullscreenChange);
+        document.addEventListener('webkitfullscreenchange', handleFullscreenChange);
 
         // Mobile Visibility & Screen Wake Lock Recovery
         document.addEventListener('visibilitychange', () => {
