@@ -4,10 +4,12 @@
  *
  * Reads Extended Guided scripts from docs/gateway-voice-scripts.md, strips [pause Xs]
  * markers so they are NEVER spoken aloud, synthesizes each spoken segment as 24 kHz
- * 16-bit mono WAV via AssemblyAI TTS, applies gentle tempo stretching (atempo=0.92)
- * only to spoken segments (preserving exact pause durations), stitches exact silent
- * pauses + 0.5s lead/trail padding, normalizes loudness gently for high-sensitivity
- * IEMs, and encodes strictly MONO 64 kbps MP3s into audio/01_ecb.mp3 .. 07_return_c1.mp3.
+ * 16-bit mono WAV via AssemblyAI TTS, applies gentle meditative tempo stretching
+ * (atempo=0.86) only to spoken segments, stitches scaled breathing pauses (1.30x:
+ * 1s -> 1.3s, 1.5s -> 2.0s, 2s -> 2.6s) + 0.5s lead/trail padding, normalizes loudness
+ * gently (-18 LUFS), and encodes strictly MONO 64 kbps MP3s for both voices into:
+ *   - audio/female/01_ecb.mp3 .. 07_return_c1.mp3  (aai-hope)
+ *   - audio/male/01_ecb.mp3   .. 07_return_c1.mp3  (aai-montgomery)
  *
  * Security: API key is read strictly from environment variables (never hardcoded or
  * bundled into client code).
@@ -15,9 +17,10 @@
  * Usage:
  *   ASSEMBLYAI_API_KEY=... node scripts/generate_voice_cues.mjs
  * Optional env overrides:
- *   AAI_VOICE_ID=aai-hope
+ *   AAI_VOICES=female,male        (subset to render)
  *   AAI_TTS_HOST=tts.eu.assemblyai.com
- *   AAI_TEMPO=0.92
+ *   AAI_TEMPO=0.86
+ *   AAI_PAUSE_SCALE=1.30
  *   AAI_SCRIPT_VARIANT="Extended Guided"
  */
 
@@ -32,16 +35,26 @@ const __dirname = path.dirname(__filename);
 const REPO_ROOT = path.resolve(__dirname, '..');
 
 const API_KEY = process.env.ASSEMBLYAI_API_KEY || '';
-const VOICE_ID = process.env.AAI_VOICE_ID || 'aai-hope';
 const TTS_HOST = process.env.AAI_TTS_HOST || 'tts.eu.assemblyai.com';
 const MODEL_ID = process.env.AAI_MODEL_ID || 'assemblyai-tts-1-1';
-const TEMPO = Number(process.env.AAI_TEMPO || '0.92');
+const TEMPO = Number(process.env.AAI_TEMPO || '0.86');
+const PAUSE_SCALE = Number(process.env.AAI_PAUSE_SCALE || '1.30');
 const VARIANT = process.env.AAI_SCRIPT_VARIANT || 'Extended Guided';
 const PAD_SEC = 0.5;
 const SAMPLE_RATE = 24000;
 
+const VOICE_PROFILES = {
+  female: { key: 'female', label: 'Female · Hope', voiceId: 'aai-hope', subdir: 'female' },
+  male:   { key: 'male',   label: 'Male · Montgomery', voiceId: 'aai-montgomery', subdir: 'male' },
+};
+
+const REQUESTED_VOICES = (process.env.AAI_VOICES || 'female,male')
+  .split(',')
+  .map((v) => v.trim().toLowerCase())
+  .filter(Boolean);
+
 const SCRIPTS_MD = path.join(REPO_ROOT, 'docs', 'gateway-voice-scripts.md');
-const OUT_DIR = path.join(REPO_ROOT, 'audio');
+const AUDIO_ROOT = path.join(REPO_ROOT, 'audio');
 
 if (!API_KEY) {
   console.error('Error: Set ASSEMBLYAI_API_KEY in your environment before running this script.');
@@ -116,7 +129,7 @@ function tokenizeScript(rawScript) {
   return tokens;
 }
 
-async function synthesizeSegmentWav(text, outPath) {
+async function synthesizeSegmentWav(text, voiceId, outPath) {
   const url = `https://${TTS_HOST}/v1/speech`;
   const res = await fetch(url, {
     method: 'POST',
@@ -126,7 +139,7 @@ async function synthesizeSegmentWav(text, outPath) {
     },
     body: JSON.stringify({
       text,
-      voice_id: VOICE_ID,
+      voice_id: voiceId,
       model_id: MODEL_ID,
       language: 'english',
       sample_rate: SAMPLE_RATE,
@@ -137,7 +150,7 @@ async function synthesizeSegmentWav(text, outPath) {
 
   if (!res.ok) {
     const errText = await res.text().catch(() => '');
-    throw new Error(`AssemblyAI TTS failed (${res.status}) for "${text.slice(0, 40)}...": ${errText}`);
+    throw new Error(`AssemblyAI TTS failed (${res.status}) for voice=${voiceId} "${text.slice(0, 40)}...": ${errText}`);
   }
 
   const buf = Buffer.from(await res.arrayBuffer());
@@ -209,7 +222,7 @@ function concatAndEncodeMp3(partFiles, finalMp3) {
     stitchedWav,
   ]);
 
-  // Gentle loudness leveling (-18 LUFS, -2 dBTP) for consistent IEM comfort across all 7 clips,
+  // Gentle loudness leveling (-18 LUFS, -2 dBTP) for consistent comfort across all clips,
   // then encode strictly MONO 44.1 kHz 64 kbps MP3 (universal iOS Safari & Android Chrome decode)
   execFileSync('ffmpeg', [
     '-y', '-loglevel', 'error',
@@ -229,59 +242,77 @@ function concatAndEncodeMp3(partFiles, finalMp3) {
 async function main() {
   const mdText = fs.readFileSync(SCRIPTS_MD, 'utf8');
   const phases = parseVoiceScripts(mdText, VARIANT);
-  fs.mkdirSync(OUT_DIR, { recursive: true });
+  const profiles = REQUESTED_VOICES.map((key) => {
+    const p = VOICE_PROFILES[key];
+    if (!p) throw new Error(`Unknown voice key "${key}". Use one of: ${Object.keys(VOICE_PROFILES).join(', ')}`);
+    return p;
+  });
 
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'gateway-tts-'));
-  console.log(`Generating ${phases.length} spoken Gateway cues (${VARIANT}) via ${TTS_HOST}`);
-  console.log(`Voice: ${VOICE_ID} | Model: ${MODEL_ID} | Tempo: ${TEMPO}x | Lead/Trail Pad: ${PAD_SEC}s\n`);
+  console.log(`Generating ${phases.length} spoken Gateway cues (${VARIANT}) × ${profiles.length} voice(s) via ${TTS_HOST}`);
+  console.log(`Model: ${MODEL_ID} | Tempo: ${TEMPO}x | Pause Scale: ${PAUSE_SCALE}x | Lead/Trail Pad: ${PAD_SEC}s\n`);
 
-  let totalChars = 0;
-  let totalBytes = 0;
+  let grandTotalChars = 0;
+  let grandTotalBytes = 0;
 
   try {
     const padWav = path.join(tmpDir, 'pad.wav');
     makeSilenceWav(PAD_SEC, padWav);
     const silenceCache = new Map();
-    const getSilence = (sec) => {
-      const key = sec.toFixed(3);
+    const getSilence = (rawSec) => {
+      const scaledSec = Math.max(0.2, Math.round(rawSec * PAUSE_SCALE * 10) / 10);
+      const key = scaledSec.toFixed(3);
       if (!silenceCache.has(key)) {
         const p = path.join(tmpDir, `sil_${key}.wav`);
-        makeSilenceWav(sec, p);
+        makeSilenceWav(scaledSec, p);
         silenceCache.set(key, p);
       }
       return silenceCache.get(key);
     };
 
-    for (const phase of phases) {
-      const tokens = tokenizeScript(phase.rawScript);
-      const parts = [padWav];
-      let segIdx = 0;
+    for (const profile of profiles) {
+      const outDir = path.join(AUDIO_ROOT, profile.subdir);
+      fs.mkdirSync(outDir, { recursive: true });
+      console.log(`--- ${profile.label} (${profile.voiceId}) -> audio/${profile.subdir}/ ---`);
 
-      for (const tok of tokens) {
-        if (tok.type === 'pause') {
-          parts.push(getSilence(tok.seconds));
-        } else {
-          segIdx += 1;
-          const rawWav = path.join(tmpDir, `${phase.filename}_seg${segIdx}_raw.wav`);
-          const procWav = path.join(tmpDir, `${phase.filename}_seg${segIdx}_proc.wav`);
-          const info = await synthesizeSegmentWav(tok.text, rawWav);
-          totalChars += info.billedChars;
-          processSpokenSegment(rawWav, procWav);
-          parts.push(procWav);
+      let voiceChars = 0;
+      let voiceBytes = 0;
+
+      for (const phase of phases) {
+        const tokens = tokenizeScript(phase.rawScript);
+        const parts = [padWav];
+        let segIdx = 0;
+
+        for (const tok of tokens) {
+          if (tok.type === 'pause') {
+            parts.push(getSilence(tok.seconds));
+          } else {
+            segIdx += 1;
+            const rawWav = path.join(tmpDir, `${profile.key}_${phase.filename}_seg${segIdx}_raw.wav`);
+            const procWav = path.join(tmpDir, `${profile.key}_${phase.filename}_seg${segIdx}_proc.wav`);
+            const info = await synthesizeSegmentWav(tok.text, profile.voiceId, rawWav);
+            voiceChars += info.billedChars;
+            processSpokenSegment(rawWav, procWav);
+            parts.push(procWav);
+          }
         }
+        parts.push(padWav);
+
+        const finalMp3 = path.join(outDir, phase.filename);
+        concatAndEncodeMp3(parts, finalMp3);
+
+        const stat = fs.statSync(finalMp3);
+        voiceBytes += stat.size;
+        const dur = getWavDurationSec(finalMp3);
+        console.log(`  OK  ${profile.subdir}/${phase.filename.padEnd(16)} ${dur.toFixed(2).padStart(5)}s  ${(stat.size / 1024).toFixed(1).padStart(6)} KB  (${segIdx} segments)`);
       }
-      parts.push(padWav);
 
-      const finalMp3 = path.join(OUT_DIR, phase.filename);
-      concatAndEncodeMp3(parts, finalMp3);
-
-      const stat = fs.statSync(finalMp3);
-      totalBytes += stat.size;
-      const dur = getWavDurationSec(finalMp3);
-      console.log(`  OK  ${phase.filename.padEnd(16)} ${dur.toFixed(2).padStart(5)}s  ${(stat.size / 1024).toFixed(1).padStart(6)} KB  (${segIdx} spoken segments)`);
+      grandTotalChars += voiceChars;
+      grandTotalBytes += voiceBytes;
+      console.log(`  Subtotal (${profile.voiceId}): ${(voiceBytes / 1024).toFixed(1)} KB (${voiceChars} chars billed)\n`);
     }
 
-    console.log(`\nDone! Total: ${(totalBytes / 1024).toFixed(1)} KB across ${phases.length} mono MP3s (${totalChars} characters billed).`);
+    console.log(`Done! Grand total: ${(grandTotalBytes / 1024).toFixed(1)} KB across ${phases.length * profiles.length} mono MP3s (${grandTotalChars} characters billed).`);
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
