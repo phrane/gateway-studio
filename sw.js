@@ -1,7 +1,9 @@
-const CACHE_NAME = 'gateway-studio-v4';
+const CACHE_NAME = 'gateway-studio-v5';
 const PRECACHE_URLS = [
   './',
   './index.html',
+  './assets/fonts.css',
+  './assets/tailwind.css',
   './manifest.webmanifest',
   './icons/favicon.svg',
   './icons/icon-192.png',
