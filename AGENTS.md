@@ -4,9 +4,11 @@ This workspace contains **Gateway Studio**, an offline-ready Web Audio binaural 
 
 ## Project Files
 
-* `index.html` — Primary self-contained application (HTML, inlined Inter & JetBrains Mono WOFF2 fonts, precompiled Tailwind CSS v3.4.19, custom styles, Simple/Advanced view switcher, and Web Audio synthesis engine).
+* `index.html` — Primary application (HTML, custom `#studio-custom` styles, Simple/Advanced view switcher, and Web Audio synthesis engine; links local `./assets/fonts.css` and `./assets/tailwind.css`).
+* `assets/fonts.css` — Self-hosted Inter & JetBrains Mono WOFF2 `@font-face` rules (base64-inlined, offline-ready).
+* `assets/tailwind.css` — Precompiled Tailwind CSS v3.4.19 utility stylesheet (offline-ready).
 * `manifest.webmanifest` — Standalone PWA manifest (`#080a17` theme/background, `any` + `maskable` icons).
-* `sw.js` — Offline-first Service Worker (`gateway-studio-v4`) precaching the app shell, icons, manifest, and all 14 spoken voice cues for 100% Airplane Mode playback.
+* `sw.js` — Offline-first Service Worker (`gateway-studio-v5`) precaching the app shell, external CSS (`assets/fonts.css`, `assets/tailwind.css`), icons, manifest, and all 14 spoken voice cues for 100% Airplane Mode playback.
 * `icons/` — Custom palette SVG favicon, 192/512/maskable PNG app icons, and 180×180 `apple-touch-icon.png`.
 * `audio/female/01_ecb.mp3` – `07_return_c1.mp3` — Pre-rendered 64 kbps mono spoken cues (Female · Hope, `aai-hope`, `0.86×` tempo, `1.3×` breathing pauses).
 * `audio/male/01_ecb.mp3` – `07_return_c1.mp3` — Pre-rendered 64 kbps mono spoken cues (Male · Montgomery, `aai-montgomery`, `0.86×` tempo, `1.3×` breathing pauses).
@@ -17,7 +19,7 @@ This workspace contains **Gateway Studio**, an offline-ready Web Audio binaural 
 
 ## Agent Reading & Token Discipline (CRITICAL)
 
-- **Never full-read `index.html`.** It contains large inlined base64 WOFF2 font blocks and precompiled Tailwind CSS (`#studio-tailwind`). Always search/grep for the target function, element ID, or `<script>` section line numbers first, and read only the narrow line range needed. Never load the base64 `@font-face` blocks or `#studio-tailwind` unless explicitly asked to edit fonts or recompile Tailwind.
+- **Never read `assets/fonts.css` or `assets/tailwind.css`** unless explicitly asked to edit fonts or recompile Tailwind. They contain large base64 WOFF2 `@font-face` blocks and minified Tailwind CSS. In `index.html`, prefer targeted search/grep and narrow line-range reads over full-file reads.
 - **Strict directory boundaries:** Do not list, scan, or read `audio/`, `icons/`, `docs/`, or `scripts/` unless explicitly requested in the prompt.
 - **Scoped verification:** Only run items from the Verification Checklist that relate to the subsystem modified in the current task. Do not re-verify untouched audio/MP3 assets or recompile Tailwind unless new utility classes were added.
 
@@ -72,7 +74,7 @@ Do not alter or shift the color palette unless explicitly requested:
 | `abyss` / `deepteal` / `panel` | `#080a17` / `#0f1328` / `#171b38` | Deep obsidian-indigo surfaces (`#000000` in Eyes-Closed OLED mode) |
 
 ### CSS Cascade Rule (CRITICAL)
-Always keep `<style id="studio-custom">` (which defines `.glass-panel` and Simple/Advanced visibility rules) **above** `<style id="studio-tailwind">` in `<head>`. If `.glass-panel` appears after the compiled Tailwind utilities, its `background` and `border` rules will override utility accent classes like `bg-forest/65` and `border-aqua/55`.
+Always keep `<style id="studio-custom">` (which defines `.glass-panel` and Simple/Advanced visibility rules) **above** `<link rel="stylesheet" href="./assets/tailwind.css">` in `<head>`. If `.glass-panel` appears after the compiled Tailwind utilities, its `background` and `border` rules will override utility accent classes like `bg-forest/65` and `border-aqua/55`.
 
 ## Verification Checklist Before Completing Edits
 
@@ -82,4 +84,4 @@ Always keep `<style id="studio-custom">` (which defines `.glass-panel` and Simpl
 * Confirm all 14 spoken MP3s (7 female + 7 male) decode strictly mono, play 100% offline from `sw.js` cache, route through the `7.5 kHz` filter bypassing `ChannelMergerNode(2)`, and duck the bed to `0.72`.
 * Confirm Calm Prep (`2.5 / 5.0 / 6.0 Hz`), 12 s Focus 10 settle, and 25 s cosine ease-in-out Focus 12 & Return C1 climbs schedule cleanly without `NotSupportedError` even on rapid mid-glide skips.
 * Confirm Eyes-Closed OLED mode enters immersive fullscreen (`navigationUI: 'hide'`), sets `#000000` blackout + `theme-color`, and exits cleanly on Hold 1 s / Double-Tap / Esc / Back.
-* Recompile `#studio-tailwind` with Tailwind CSS v3 whenever adding new utility classes, and bump `sw.js` `CACHE_NAME` whenever static assets change.
+* Recompile `assets/tailwind.css` with Tailwind CSS v3 whenever adding new utility classes, and bump `sw.js` `CACHE_NAME` whenever static assets change.
