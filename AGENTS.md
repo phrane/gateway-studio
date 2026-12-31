@@ -15,6 +15,12 @@ This workspace contains **Gateway Studio**, an offline-ready Web Audio binaural 
 * `docs/gateway-voice-scripts.md` — Original, copyright-safe spoken scripts (Short Anchor and Extended Guided variants) across all seven Gateway phases.
 * `AGENTS.md` — Always-active workspace rules and architecture guide.
 
+## Agent Reading & Token Discipline (CRITICAL)
+
+- **Never full-read `index.html`.** It contains large inlined base64 WOFF2 font blocks and precompiled Tailwind CSS (`#studio-tailwind`). Always search/grep for the target function, element ID, or `<script>` section line numbers first, and read only the narrow line range needed. Never load the base64 `@font-face` blocks or `#studio-tailwind` unless explicitly asked to edit fonts or recompile Tailwind.
+- **Strict directory boundaries:** Do not list, scan, or read `audio/`, `icons/`, `docs/`, or `scripts/` unless explicitly requested in the prompt.
+- **Scoped verification:** Only run items from the Verification Checklist that relate to the subsystem modified in the current task. Do not re-verify untouched audio/MP3 assets or recompile Tailwind unless new utility classes were added.
+
 ## Non-Negotiable Architecture Rules
 
 1. **Offline PWA & Self-Contained Compatibility:**
