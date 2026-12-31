@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Gateway Studio — Binaural Beat &amp; Hemi-Sync</title>
-  <meta name="theme-color" content="#080a17" />
+  <meta name="theme-color" content="#090d08" />
   <meta name="description" content="True stereo binaural beat and Hemi-Sync studio with Gateway Cues phase markers and mobile Eyes-Closed playback." />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -13,44 +13,94 @@
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="./icons/favicon.svg" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+  <!-- Apply saved colour palette before first paint to avoid theme flash -->
+  <script>try{if(localStorage.getItem('jerrywave_ui_theme_v1')==='indigo'){document.documentElement.dataset.theme='indigo';var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content','#080a17');}}catch(_){}</script>
   <!-- Self-contained Inter & JetBrains Mono fonts + precompiled Tailwind CSS (offline-ready) -->
   <link rel="stylesheet" href="./assets/fonts.css">
   <style id="studio-custom">
+    /* Default Theme: Analogous Forest / Sage Swatch (swatch-palette.json) */
     :root {
-      --swatch-indigo: #17315E;
-      --swatch-violet: #3C37BE;
-      --swatch-orchid: #8656CD;
-      --swatch-rose: #C98DD8;
-      --swatch-blush: #E6C6E1;
+      --rgb-forest: 31 35 16;
+      --rgb-mint: 81 119 60;
+      --rgb-aqua: 76 148 76;
+      --rgb-sky: 116 175 139;
+      --rgb-mist: 168 194 188;
+      --rgb-abyss: 9 13 8;
+      --rgb-deepteal: 17 23 14;
+      --rgb-panel: 25 34 22;
+
+      --hex-forest: #1F2310;
+      --hex-mint: #51773C;
+      --hex-aqua: #4C944C;
+      --hex-sky: #74AF8B;
+      --hex-mist: #A8C2BC;
+      --hex-abyss: #090d08;
+      --hex-deepteal: #11170e;
+      --hex-panel: #192216;
+      --hex-body-text: #ecf3ef;
+
+      --bg-glow-1: rgb(31 35 16 / 0.72);
+      --bg-glow-2: rgb(81 119 60 / 0.24);
+      --bg-glow-3: rgb(116 175 139 / 0.14);
+      --bg-glow-4: rgb(76 148 76 / 0.12);
+      --glass-shadow: rgba(4, 8, 4, 0.52);
+    }
+
+    /* Alternate Theme: Indigo / Orchid Swatch (swatch-palette-anti) */
+    html[data-theme="indigo"] {
+      --rgb-forest: 23 49 94;
+      --rgb-mint: 60 55 190;
+      --rgb-aqua: 134 86 205;
+      --rgb-sky: 201 141 216;
+      --rgb-mist: 230 198 225;
+      --rgb-abyss: 8 10 23;
+      --rgb-deepteal: 15 19 40;
+      --rgb-panel: 23 27 56;
+
+      --hex-forest: #17315E;
+      --hex-mint: #3C37BE;
+      --hex-aqua: #8656CD;
+      --hex-sky: #C98DD8;
+      --hex-mist: #E6C6E1;
+      --hex-abyss: #080a17;
+      --hex-deepteal: #0f1328;
+      --hex-panel: #171b38;
+      --hex-body-text: #f2edf7;
+
+      --bg-glow-1: rgb(23 49 94 / 0.52);
+      --bg-glow-2: rgb(60 55 190 / 0.22);
+      --bg-glow-3: rgb(201 141 216 / 0.14);
+      --bg-glow-4: rgb(134 86 205 / 0.10);
+      --glass-shadow: rgba(4, 6, 16, 0.48);
     }
 
     body {
-      background-color: #080a17;
+      background-color: var(--hex-abyss);
       background-image:
-        radial-gradient(ellipse 75% 55% at 15% -10%, rgba(23, 49, 94, 0.52), transparent),
-        radial-gradient(ellipse 65% 50% at 55% -15%, rgba(60, 55, 190, 0.22), transparent),
-        radial-gradient(ellipse 70% 50% at 90% 5%, rgba(201, 141, 216, 0.14), transparent),
-        radial-gradient(ellipse 60% 45% at 50% 105%, rgba(134, 86, 205, 0.10), transparent);
-      color: #f2edf7;
+        radial-gradient(ellipse 75% 55% at 15% -10%, var(--bg-glow-1), transparent),
+        radial-gradient(ellipse 65% 50% at 55% -15%, var(--bg-glow-2), transparent),
+        radial-gradient(ellipse 70% 50% at 90% 5%, var(--bg-glow-3), transparent),
+        radial-gradient(ellipse 60% 45% at 50% 105%, var(--bg-glow-4), transparent);
+      color: var(--hex-body-text);
       min-height: 100vh;
       overflow-x: hidden;
     }
 
-    /* Glassmorphic panel harmonized with the palette */
+    /* Glassmorphic panel harmonized with the active palette */
     .glass-panel {
-      background: rgba(15, 19, 40, 0.74);
+      background: rgb(var(--rgb-deepteal) / 0.76);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(201, 141, 216, 0.18);
-      box-shadow: 0 8px 30px rgba(4, 6, 16, 0.48);
+      border: 1px solid rgb(var(--rgb-sky) / 0.18);
+      box-shadow: 0 8px 30px var(--glass-shadow);
     }
 
-    /* Custom sleek range sliders using swatch colors */
+    /* Custom sleek range sliders using active swatch colors */
     input[type="range"] {
       -webkit-appearance: none;
       appearance: none;
-      background: rgba(23, 49, 94, 0.55);
-      border: 1px solid rgba(134, 86, 205, 0.22);
+      background: rgb(var(--rgb-forest) / 0.72);
+      border: 1px solid rgb(var(--rgb-aqua) / 0.26);
       height: 6px;
       border-radius: 999px;
       outline: none;
@@ -61,10 +111,10 @@
       width: 18px;
       height: 18px;
       border-radius: 50%;
-      background: #E6C6E1;
-      border: 2px solid #8656CD;
+      background: var(--hex-mist);
+      border: 2px solid var(--hex-aqua);
       cursor: pointer;
-      box-shadow: 0 0 12px rgba(134, 86, 205, 0.6);
+      box-shadow: 0 0 12px rgb(var(--rgb-aqua) / 0.6);
       transition: transform 0.15s ease, background-color 0.15s ease;
     }
     input[type="range"]::-webkit-slider-thumb:hover {
@@ -75,39 +125,39 @@
       width: 18px;
       height: 18px;
       border-radius: 50%;
-      background: #E6C6E1;
-      border: 2px solid #8656CD;
+      background: var(--hex-mist);
+      border: 2px solid var(--hex-aqua);
       cursor: pointer;
-      box-shadow: 0 0 12px rgba(134, 86, 205, 0.6);
+      box-shadow: 0 0 12px rgb(var(--rgb-aqua) / 0.6);
     }
 
     input[type="range"].sky-slider::-webkit-slider-thumb {
-      border-color: #C98DD8;
-      box-shadow: 0 0 12px rgba(201, 141, 216, 0.55);
+      border-color: var(--hex-sky);
+      box-shadow: 0 0 12px rgb(var(--rgb-sky) / 0.55);
     }
     input[type="range"].sky-slider::-moz-range-thumb {
-      border-color: #C98DD8;
-      box-shadow: 0 0 12px rgba(201, 141, 216, 0.55);
+      border-color: var(--hex-sky);
+      box-shadow: 0 0 12px rgb(var(--rgb-sky) / 0.55);
     }
 
     input[type="range"].mint-slider::-webkit-slider-thumb {
-      border-color: #3C37BE;
-      box-shadow: 0 0 12px rgba(60, 55, 190, 0.65);
+      border-color: var(--hex-mint);
+      box-shadow: 0 0 12px rgb(var(--rgb-mint) / 0.65);
     }
     input[type="range"].mint-slider::-moz-range-thumb {
-      border-color: #3C37BE;
-      box-shadow: 0 0 12px rgba(60, 55, 190, 0.65);
+      border-color: var(--hex-mint);
+      box-shadow: 0 0 12px rgb(var(--rgb-mint) / 0.65);
     }
 
     input[type="range"].mist-slider::-webkit-slider-thumb {
-      border-color: #E6C6E1;
-      background: #8656CD;
-      box-shadow: 0 0 12px rgba(230, 198, 225, 0.55);
+      border-color: var(--hex-mist);
+      background: var(--hex-aqua);
+      box-shadow: 0 0 12px rgb(var(--rgb-mist) / 0.55);
     }
     input[type="range"].mist-slider::-moz-range-thumb {
-      border-color: #E6C6E1;
-      background: #8656CD;
-      box-shadow: 0 0 12px rgba(230, 198, 225, 0.55);
+      border-color: var(--hex-mist);
+      background: var(--hex-aqua);
+      box-shadow: 0 0 12px rgb(var(--rgb-mist) / 0.55);
     }
 
     /* Subtle pulse for active playback */
@@ -215,16 +265,32 @@
           </button>
         </div>
 
+        <!-- Colour Palette Switch (Advanced View: Forest / Indigo) -->
+        <div id="theme-palette-switch" role="group" aria-label="Colour Palette"
+          class="advanced-only glass-panel p-1 rounded-xl flex items-center gap-1"
+          title="Switch between Forest / Sage and Indigo / Orchid colour palettes">
+          <button id="btn-theme-forest" type="button" aria-pressed="true"
+            class="px-2.5 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer flex items-center gap-1.5 bg-forest/75 text-white border border-aqua/45">
+            <span class="w-2 h-2 rounded-full" style="background-color:#4C944C"></span>
+            <span>Forest</span>
+          </button>
+          <button id="btn-theme-indigo" type="button" aria-pressed="false"
+            class="px-2.5 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer flex items-center gap-1.5 text-sky/75 hover:text-mist border border-transparent">
+            <span class="w-2 h-2 rounded-full" style="background-color:#8656CD"></span>
+            <span>Indigo</span>
+          </button>
+        </div>
+
         <!-- Gateway Phase Markers Toggle Button (Advanced View) -->
         <button id="btn-toggle-gateway" type="button"
-          class="advanced-only glass-panel hover:bg-panel/90 active:scale-95 transition-all px-3.5 py-2 rounded-xl text-xs font-medium text-mist flex items-center gap-2 cursor-pointer"
+          class="advanced-only glass-panel hover:bg-panel/90 active:scale-95 transition-all px-3.5 py-2 rounded-xl text-xs font-medium text-mist flex items-center gap-2 cursor-pointer border-aqua/55 bg-forest/65 text-white"
           title="Enable guided audio phase markers for Gateway meditations (ECB to Focus 12 & Return to C1)">
           <svg class="w-3.5 h-3.5 text-aqua" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
             <path d="M13.73 21a2 2 0 0 1-3.46 0" />
           </svg>
           <span>Gateway Cues</span>
-          <span id="gateway-active-dot" class="w-2 h-2 rounded-full bg-sky/35 transition-all"></span>
+          <span id="gateway-active-dot" class="w-2 h-2 rounded-full bg-aqua shadow-[0_0_8px_#4C944C]"></span>
         </button>
 
         <!-- Save Custom Preset Button (Advanced View) -->
@@ -248,7 +314,7 @@
             <path d="M3 3v5h5" />
           </svg>
           <span>Reset</span>
-          <span id="reset-dirty-dot" class="hidden w-2 h-2 rounded-full bg-aqua shadow-[0_0_8px_#8656CD]" title="Settings have been modified from defaults"></span>
+          <span id="reset-dirty-dot" class="hidden w-2 h-2 rounded-full bg-aqua shadow-[0_0_8px_#4C944C]" title="Settings have been modified from defaults"></span>
         </button>
 
         <!-- Stereo Headphone Check Button (Advanced View) -->
@@ -316,11 +382,11 @@
       <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
         <div class="flex items-center gap-4 text-xs">
           <span class="flex items-center gap-1.5 text-mist font-medium">
-            <span class="w-2.5 h-2.5 rounded-full bg-mint shadow-[0_0_9px_#3C37BE]"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-mint shadow-[0_0_9px_#51773C]"></span>
             Left Ear
           </span>
           <span class="flex items-center gap-1.5 text-sky font-medium">
-            <span class="w-2.5 h-2.5 rounded-full bg-sky shadow-[0_0_8px_#C98DD8]"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-sky shadow-[0_0_8px_#74AF8B]"></span>
             Right Ear
           </span>
           <span class="hidden sm:flex items-center gap-1.5 text-mist/80">
@@ -343,7 +409,7 @@
     <!-- ========================================================= -->
     <!-- GATEWAY PHASE MARKERS PANEL (ADVANCED VIEW)               -->
     <!-- ========================================================= -->
-    <section id="panel-gateway" class="advanced-only hidden glass-panel rounded-2xl p-5 space-y-4 border border-aqua/35">
+    <section id="panel-gateway" class="advanced-only glass-panel rounded-2xl p-5 space-y-4 border border-aqua/35">
       <!-- Top Bar: Title, Live Phase Badge & Controls -->
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
         <div class="flex items-start sm:items-center gap-3">
@@ -428,8 +494,8 @@
             <label for="gw-voice-select" class="block text-[11px] font-medium text-sky/85">Spoken Voice</label>
             <select id="gw-voice-select"
               class="w-full px-3 py-1.5 rounded-lg bg-deepteal border border-aqua/35 text-xs text-mist focus:border-aqua focus:outline-none cursor-pointer">
-              <option value="female" selected class="bg-deepteal text-mist">Female · Hope</option>
-              <option value="male" class="bg-deepteal text-mist">Male · Montgomery</option>
+              <option value="male" selected class="bg-deepteal text-mist">Male · Montgomery</option>
+              <option value="female" class="bg-deepteal text-mist">Female · Hope</option>
             </select>
           </div>
 
@@ -636,16 +702,16 @@
                 Next Phase →
               </button>
               <label class="inline-flex items-center gap-2 cursor-pointer select-none" title="Enable or disable guided Gateway phases">
-                <span id="simple-gw-toggle-label" class="text-xs font-medium text-mist">Off</span>
-                <input id="simple-gw-toggle" type="checkbox" class="sr-only peer" />
+                <span id="simple-gw-toggle-label" class="text-xs font-medium text-mist">On</span>
+                <input id="simple-gw-toggle" type="checkbox" checked class="sr-only peer" />
                 <div class="w-10 h-5 bg-deepteal border border-sky/25 rounded-full peer peer-checked:after:translate-x-full peer-checked:bg-mint peer-checked:border-mint after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-mist after:rounded-full after:h-3.5 after:w-3.5 after:transition-all relative"></div>
               </label>
             </div>
           </div>
 
           <div class="flex flex-wrap items-center gap-2">
-            <span id="simple-gw-pill" class="font-mono text-[10px] px-2 py-0.5 rounded-full bg-abyss/90 text-sky/80 border border-sky/20">
-              Off · 32 min sequence
+            <span id="simple-gw-pill" class="font-mono text-[10px] px-2 py-0.5 rounded-full bg-forest/65 text-mist border border-aqua/45">
+              Ready · 32 min
             </span>
             <p id="simple-gw-subtitle" class="text-xs text-sky/75">
               Hands-free 7-phase sequence (ECB → Focus 10 → Focus 12 → Return C1)
@@ -668,8 +734,8 @@
             <label for="simple-gw-voice-select" class="block text-[11px] font-medium text-sky/80">Guide Voice</label>
             <select id="simple-gw-voice-select"
               class="w-full px-3 py-2 rounded-xl bg-abyss/90 border border-aqua/30 text-xs text-mist focus:border-aqua focus:outline-none cursor-pointer">
-              <option value="female" selected class="bg-deepteal text-mist">Female · Hope</option>
-              <option value="male" class="bg-deepteal text-mist">Male · Montgomery</option>
+              <option value="male" selected class="bg-deepteal text-mist">Male · Montgomery</option>
+              <option value="female" class="bg-deepteal text-mist">Female · Hope</option>
             </select>
           </div>
         </div>
@@ -1068,7 +1134,7 @@
           <div class="p-3.5 rounded-xl bg-abyss/70 border border-sky/15 space-y-1.5">
             <h5 class="text-xs font-semibold text-white">Spoken Voices &amp; Auto-Ducking</h5>
             <p class="text-[11px] text-sky/80">
-              Defaults to <strong class="text-aqua">Voice Only</strong> at a gentle <code class="font-mono text-[10px]">40%</code> level, with <strong class="text-mist">Female (Hope)</strong> and <strong class="text-mist">Male (Montgomery)</strong> voices plus <strong class="text-aqua">Chime + Voice</strong> and <strong class="text-aqua">Chimes Only</strong>. Prompts route strictly mono through a warm 7.5 kHz headphone filter while subtly ducking the bed (<code class="font-mono text-[10px]">−3 dB</code>) with zero L/R binaural crosstalk.
+              Defaults to <strong class="text-aqua">Voice Only</strong> at a gentle <code class="font-mono text-[10px]">40%</code> level with <strong class="text-mist">Male (Montgomery)</strong> voice (and 1-tap switching to <strong class="text-mist">Female (Hope)</strong>, <strong class="text-aqua">Chime + Voice</strong>, or <strong class="text-aqua">Chimes Only</strong>). Prompts route strictly mono through a warm 7.5 kHz headphone filter while subtly ducking the bed (<code class="font-mono text-[10px]">−3 dB</code>) with zero L/R binaural crosstalk.
             </p>
           </div>
         </div>
@@ -1100,7 +1166,7 @@
   <!-- NON-BLOCKING TOAST NOTIFICATION                           -->
   <!-- ========================================================= -->
   <div id="studio-toast" class="hidden fixed bottom-28 sm:bottom-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl glass-panel border border-aqua/45 text-xs font-medium text-mist shadow-xl flex items-center gap-2 pointer-events-none">
-    <span class="w-2 h-2 rounded-full bg-aqua shadow-[0_0_9px_#8656CD]"></span>
+    <span class="w-2 h-2 rounded-full bg-aqua shadow-[0_0_9px_#4C944C]"></span>
     <span id="studio-toast-text">Settings updated</span>
   </div>
 
@@ -1226,7 +1292,35 @@
       const STORAGE_KEY = 'jerrywave_custom_presets_v1';
       const GATEWAY_STORAGE_KEY = 'jerrywave_gateway_config_v1';
       const UI_VIEW_STORAGE_KEY = 'jerrywave_ui_view_v1';
-      const GATEWAY_CONFIG_VERSION = 2;
+      const UI_THEME_STORAGE_KEY = 'jerrywave_ui_theme_v1';
+      const GATEWAY_CONFIG_VERSION = 3;
+
+      const THEME_PALETTES = {
+        forest: {
+          id: 'forest',
+          label: 'Forest / Sage',
+          abyssHex: '#090d08',
+          guideLine: 'rgba(116, 175, 139, 0.14)',
+          envStart: 'rgba(81, 119, 60, 0.38)',
+          envMid: 'rgba(76, 148, 76, 0.85)',
+          envEnd: 'rgba(168, 194, 188, 0.45)',
+          leftGlow: 'rgba(81, 119, 60, 0.78)',
+          leftStroke: 'rgba(81, 119, 60, 0.96)',
+          rightStroke: 'rgba(116, 175, 139, 0.90)'
+        },
+        indigo: {
+          id: 'indigo',
+          label: 'Indigo / Orchid',
+          abyssHex: '#080a17',
+          guideLine: 'rgba(201, 141, 216, 0.14)',
+          envStart: 'rgba(60, 55, 190, 0.35)',
+          envMid: 'rgba(134, 86, 205, 0.82)',
+          envEnd: 'rgba(230, 198, 225, 0.42)',
+          leftGlow: 'rgba(60, 55, 190, 0.75)',
+          leftStroke: 'rgba(60, 55, 190, 0.96)',
+          rightStroke: 'rgba(201, 141, 216, 0.88)'
+        }
+      };
 
       const DEFAULT_GATEWAY_PHASES = [
         { id: 'ecb',         name: 'Energy Conversion Box',  short: 'ECB',         minutes: 2,  enabled: true, cue: 'single', cueLabel: '1× Chime',  morph: 'prep' },
@@ -1396,6 +1490,7 @@
       --------------------------------------------------------- */
       const state = {
         uiViewMode: 'simple', // 'simple' | 'advanced'
+        uiTheme: 'forest', // 'forest' | 'indigo'
         mode: 'hemisync', // 'standard' | 'hemisync'
         isPlaying: false,
         masterVol: 0.65,
@@ -1441,10 +1536,10 @@
         timerInterval: null,
 
         // Gateway Phase Markers State
-        gatewayEnabled: false,
+        gatewayEnabled: true,
         gatewayAutoMorph: true,
         gatewayDeliveryMode: 'voice_only', // 'voice_only' | 'chime_voice' | 'chimes_only'
-        gatewayVoiceId: 'female', // 'female' (aai-hope) | 'male' (aai-montgomery)
+        gatewayVoiceId: 'male', // 'male' (aai-montgomery) | 'female' (aai-hope)
         gatewayCueStyle: 'warm_bell',
         gatewayCueVol: 0.35,
         gatewayVoiceVol: 0.40,
@@ -1462,10 +1557,10 @@
 
       const VALID_CUE_STYLES = ['warm_bell', 'singing_bowl', 'soft_beep'];
       const VALID_DELIVERY_MODES = ['voice_only', 'chime_voice', 'chimes_only'];
-      const VALID_VOICES = ['female', 'male'];
+      const VALID_VOICES = ['male', 'female'];
       const GATEWAY_VOICE_CATALOG = {
-        female: { id: 'female', label: 'Female · Hope', short: 'Female', dir: './audio/female' },
-        male:   { id: 'male',   label: 'Male · Montgomery', short: 'Male', dir: './audio/male' }
+        male:   { id: 'male',   label: 'Male · Montgomery', short: 'Male', dir: './audio/male' },
+        female: { id: 'female', label: 'Female · Hope', short: 'Female', dir: './audio/female' }
       };
       const GATEWAY_PHASE_AUDIO_FILES = {
         ecb: '01_ecb.mp3',
@@ -1480,7 +1575,7 @@
       function getGatewayVoiceUrl(phaseId, voiceId = state.gatewayVoiceId) {
         const file = GATEWAY_PHASE_AUDIO_FILES[phaseId];
         if (!file) return null;
-        const catalog = GATEWAY_VOICE_CATALOG[voiceId] || GATEWAY_VOICE_CATALOG.female;
+        const catalog = GATEWAY_VOICE_CATALOG[voiceId] || GATEWAY_VOICE_CATALOG.male;
         return `${catalog.dir}/${file}`;
       }
 
@@ -1521,16 +1616,21 @@
           .replace(/'/g, '&#39;');
       }
 
-      // Toast helper (non-blocking alternative to alert)
+      // Toast helper (non-blocking alternative to alert; avoids forced layout reflows on mobile)
       let toastTimer = null;
+      let toastRafId = null;
       function showToast(message) {
+        if (eyesClosedActive) return;
         const toast = document.getElementById('studio-toast');
         const text = document.getElementById('studio-toast-text');
         if (!toast || !text) return;
         text.textContent = message;
         toast.classList.remove('hidden', 'toast-visible');
-        void toast.offsetWidth; // trigger reflow for restart
-        toast.classList.add('toast-visible');
+        if (toastRafId) cancelAnimationFrame(toastRafId);
+        toastRafId = requestAnimationFrame(() => {
+          toastRafId = null;
+          toast.classList.add('toast-visible');
+        });
         if (toastTimer) clearTimeout(toastTimer);
         toastTimer = setTimeout(() => {
           toast.classList.add('hidden');
@@ -1553,6 +1653,21 @@
       function persistUiViewMode() {
         try {
           localStorage.setItem(UI_VIEW_STORAGE_KEY, state.uiViewMode);
+        } catch (_) {}
+      }
+
+      function loadUiTheme() {
+        try {
+          const saved = localStorage.getItem(UI_THEME_STORAGE_KEY);
+          if (saved === 'forest' || saved === 'indigo') {
+            state.uiTheme = saved;
+          }
+        } catch (_) {}
+      }
+
+      function persistUiTheme() {
+        try {
+          localStorage.setItem(UI_THEME_STORAGE_KEY, state.uiTheme);
         } catch (_) {}
       }
 
@@ -1680,15 +1795,17 @@
             state.gatewayCueVol = clampNum(parsed.cueVol, 0.05, 1, 0.35);
           }
 
-          // v2.1 defaults migration: adopt Voice Only + 40% voice level + Female voice once for v1/v2.0 configs
+          // v2.2 defaults migration: preserve v2 delivery mode & voice level while adopting Male voice default once
           const savedVersion = Number(parsed.configVersion) || 1;
-          if (savedVersion >= GATEWAY_CONFIG_VERSION) {
+          if (savedVersion >= 2) {
             if (typeof parsed.cueDeliveryMode === 'string' && VALID_DELIVERY_MODES.includes(parsed.cueDeliveryMode)) {
               state.gatewayDeliveryMode = parsed.cueDeliveryMode;
             }
             if (typeof parsed.voiceVol === 'number' && Number.isFinite(parsed.voiceVol)) {
               state.gatewayVoiceVol = clampNum(parsed.voiceVol, 0.1, 1, 0.40);
             }
+          }
+          if (savedVersion >= GATEWAY_CONFIG_VERSION) {
             if (typeof parsed.voiceId === 'string' && VALID_VOICES.includes(parsed.voiceId)) {
               state.gatewayVoiceId = parsed.voiceId;
             }
@@ -1801,6 +1918,7 @@
       let audioCtx = null;
       let masterGain = null;
       let bedDuckGain = null;
+      let sessionVoiceFilter = null; // Shared 7.5 kHz warm lowpass bus for live spoken cues (bypasses merger & bedDuckGain)
       let transportGain = null;
       let mergerNode = null;
       let activeLayers = []; // 3 dual-oscillator isolated stereo pairs
@@ -1818,12 +1936,21 @@
       let activeAuditionVoices = []; // Standalone audition voice sources (for clean 0.15s fade cancellation)
       let auditionVoiceTimer = null;
       let gatewayScheduleSeq = 0;
-      const voiceBufferCache = new Map(); // phaseId -> decoded mono AudioBuffer
-      const voiceBufferPending = new Map(); // phaseId -> Promise<AudioBuffer|null>
+      const voiceBufferCache = new Map(); // voiceId:phaseId -> decoded mono AudioBuffer
+      const voiceBufferPending = new Map(); // voiceId:phaseId -> Promise<AudioBuffer|null>
+
+      // Hidden-DOM dirty flags so Simple View / Eyes-Closed phase transitions never rebuild hidden Advanced panels
+      let advancedMatrixDomDirty = false;
+      let advancedGatewayDomDirty = false;
 
       // Mobile Background Audio Keepalive, MediaSession & Screen Wake Lock state
       let keepaliveAudioEl = null;
       let keepaliveWavUrl = null;
+      let mediaSessionArtworkCache = null;
+      let lastMediaSessionKey = '';
+      let mediaSessionHandlersBound = false;
+      let lastMediaSessionNextTrack = null;
+      let mediaSessionUpdateTimer = null;
       let wakeLockSentinel = null;
       let wakeLockActive = false;
 
@@ -1868,7 +1995,13 @@
 
         if (!audioCtx) {
           const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-          audioCtx = new AudioContextClass();
+          // Use 'playback' latencyHint so mobile Android/iOS allocate a larger, glitch-free
+          // hardware render buffer instead of tiny low-latency 'interactive' frames that crackle under BT/CPU load
+          try {
+            audioCtx = new AudioContextClass({ latencyHint: 'playback' });
+          } catch (_) {
+            audioCtx = new AudioContextClass();
+          }
           audioCtx.onstatechange = () => {
             if (state.isPlaying && !document.hidden && (audioCtx.state === 'suspended' || audioCtx.state === 'interrupted')) {
               audioCtx.resume().catch(() => {});
@@ -1954,11 +2087,14 @@
         } catch (_) {}
       }
 
-      function updateMediaSession() {
+      function applyMediaSessionNow() {
         if (!('mediaSession' in navigator)) return;
         try {
           if (!state.isPlaying) {
-            navigator.mediaSession.playbackState = 'none';
+            if (lastMediaSessionKey !== 'none') {
+              navigator.mediaSession.playbackState = 'none';
+              lastMediaSessionKey = 'none';
+            }
             return;
           }
 
@@ -1981,26 +2117,55 @@
             artist = `Carrier ${Math.round(state.stdCarrier)} Hz`;
           }
 
-          const metaInit = { title, artist, album };
-          if (location.protocol === 'http:' || location.protocol === 'https:') {
-            metaInit.artwork = [
-              { src: new URL('./icons/icon-192.png', window.location.href).href, sizes: '192x192', type: 'image/png' },
-              { src: new URL('./icons/icon-512.png', window.location.href).href, sizes: '512x512', type: 'image/png' }
-            ];
+          const key = `playing|${title}|${artist}|${album}`;
+          if (key !== lastMediaSessionKey) {
+            const metaInit = { title, artist, album };
+            if (location.protocol === 'http:' || location.protocol === 'https:') {
+              if (!mediaSessionArtworkCache) {
+                mediaSessionArtworkCache = [
+                  { src: new URL('./icons/icon-192.png', window.location.href).href, sizes: '192x192', type: 'image/png' },
+                  { src: new URL('./icons/icon-512.png', window.location.href).href, sizes: '512x512', type: 'image/png' }
+                ];
+              }
+              metaInit.artwork = mediaSessionArtworkCache;
+            }
+            if (typeof MediaMetadata !== 'undefined') {
+              navigator.mediaSession.metadata = new MediaMetadata(metaInit);
+            }
+            navigator.mediaSession.playbackState = 'playing';
+            lastMediaSessionKey = key;
           }
-          if (typeof MediaMetadata !== 'undefined') {
-            navigator.mediaSession.metadata = new MediaMetadata(metaInit);
-          }
-          navigator.mediaSession.playbackState = 'playing';
 
           const safeHandler = (action, fn) => {
             try { navigator.mediaSession.setActionHandler(action, fn); } catch (_) {}
           };
-          safeHandler('play', () => { if (!state.isPlaying) startAudio(); });
-          safeHandler('pause', () => { if (state.isPlaying) stopAudio(0.8); });
-          safeHandler('stop', () => { if (state.isPlaying) stopAudio(0.8); });
-          safeHandler('nexttrack', state.gatewayEnabled ? () => skipGatewayPhase() : null);
+          if (!mediaSessionHandlersBound) {
+            safeHandler('play', () => { if (!state.isPlaying) startAudio(); });
+            safeHandler('pause', () => { if (state.isPlaying) stopAudio(0.8); });
+            safeHandler('stop', () => { if (state.isPlaying) stopAudio(0.8); });
+            mediaSessionHandlersBound = true;
+          }
+          const wantsNext = Boolean(state.gatewayEnabled);
+          if (lastMediaSessionNextTrack !== wantsNext) {
+            safeHandler('nexttrack', wantsNext ? () => skipGatewayPhase() : null);
+            lastMediaSessionNextTrack = wantsNext;
+          }
         } catch (_) {}
+      }
+
+      function updateMediaSession({ deferMs = 0 } = {}) {
+        if (mediaSessionUpdateTimer) {
+          clearTimeout(mediaSessionUpdateTimer);
+          mediaSessionUpdateTimer = null;
+        }
+        if (deferMs > 0 && state.isPlaying) {
+          mediaSessionUpdateTimer = setTimeout(() => {
+            mediaSessionUpdateTimer = null;
+            applyMediaSessionNow();
+          }, deferMs);
+        } else {
+          applyMediaSessionNow();
+        }
       }
 
       function updateWakeLockUI() {
@@ -2151,6 +2316,7 @@
           if (noiseSurfGain){ try { noiseSurfGain.disconnect(); } catch (_) {} noiseSurfGain = null; }
           if (mergerNode)   { try { mergerNode.disconnect(); } catch (_) {} mergerNode = null; }
           if (bedDuckGain)  { try { bedDuckGain.disconnect(); } catch (_) {} bedDuckGain = null; }
+          if (sessionVoiceFilter) { try { sessionVoiceFilter.disconnect(); } catch (_) {} sessionVoiceFilter = null; }
           if (masterGain)   { try { masterGain.disconnect(); } catch (_) {} masterGain = null; }
           if (transportGain){ try { transportGain.disconnect(); } catch (_) {} transportGain = null; }
         } catch (err) {
@@ -2172,10 +2338,15 @@
           sessionFadeInEndTime = now + 1.2;
 
           // Output chain: Sources -> ChannelMergerNode(2) -> bedDuckGain -> masterGain -> transportGain -> destination
-          // Spoken voice & chimes connect straight to masterGain (bypassing ChannelMergerNode & bedDuckGain)
+          // Spoken voice connects through shared sessionVoiceFilter (7.5 kHz lowpass) straight to masterGain,
+          // bypassing both ChannelMergerNode(2) and bedDuckGain for zero binaural crosstalk & lower mobile DSP load.
           mergerNode = audioCtx.createChannelMerger(2);
           bedDuckGain = audioCtx.createGain();
           bedDuckGain.gain.setValueAtTime(1.0, now);
+          sessionVoiceFilter = audioCtx.createBiquadFilter();
+          sessionVoiceFilter.type = 'lowpass';
+          sessionVoiceFilter.frequency.setValueAtTime(7500, now);
+          sessionVoiceFilter.Q.value = 0.65;
           masterGain = audioCtx.createGain();
           transportGain = audioCtx.createGain();
 
@@ -2189,6 +2360,7 @@
 
           mergerNode.connect(bedDuckGain);
           bedDuckGain.connect(masterGain);
+          sessionVoiceFilter.connect(masterGain);
           masterGain.connect(transportGain);
           transportGain.connect(audioCtx.destination);
 
@@ -2685,7 +2857,7 @@
           try { entry.source.onended = null; } catch (_) {}
           try { entry.source.stop(); } catch (_) {}
           try { entry.source.disconnect(); } catch (_) {}
-          try { entry.filter.disconnect(); } catch (_) {}
+          if (entry.filter) { try { entry.filter.disconnect(); } catch (_) {} }
           try { entry.gain.disconnect(); } catch (_) {}
           return;
         }
@@ -2696,7 +2868,7 @@
           entry.source.stop(now + fadeSec + 0.02);
         } catch (_) {
           try { entry.source.disconnect(); } catch (__) {}
-          try { entry.filter.disconnect(); } catch (__) {}
+          if (entry.filter) { try { entry.filter.disconnect(); } catch (__) {} }
           try { entry.gain.disconnect(); } catch (__) {}
         }
       }
@@ -2756,26 +2928,33 @@
         const source = audioCtx.createBufferSource();
         source.buffer = buffer;
 
-        // Warm 7.5 kHz low-pass filter keeps speech natural on over-ear/Bluetooth headphones while softening sibilance
-        const voiceWarmthFilter = audioCtx.createBiquadFilter();
-        voiceWarmthFilter.type = 'lowpass';
-        voiceWarmthFilter.frequency.setValueAtTime(7500, t0);
-        voiceWarmthFilter.Q.value = 0.65;
-
         const voiceGain = audioCtx.createGain();
+        voiceGain.gain.setValueAtTime(0.0001, now);
         voiceGain.gain.setValueAtTime(0.0001, t0);
-        voiceGain.gain.linearRampToValueAtTime(targetVol, t0 + 0.018);
+        voiceGain.gain.linearRampToValueAtTime(targetVol, t0 + 0.025);
 
-        source.connect(voiceWarmthFilter);
-        voiceWarmthFilter.connect(voiceGain);
-        voiceGain.connect(routeThroughMaster ? masterGain : audioCtx.destination);
+        // Reuse the single persistent sessionVoiceFilter (7.5 kHz lowpass -> masterGain) during live
+        // playback so mobile audio never runs 7 simultaneous idle BiquadFilterNodes.
+        let transientFilter = null;
+        if (routeThroughMaster && sessionVoiceFilter) {
+          source.connect(voiceGain);
+          voiceGain.connect(sessionVoiceFilter);
+        } else {
+          transientFilter = audioCtx.createBiquadFilter();
+          transientFilter.type = 'lowpass';
+          transientFilter.frequency.setValueAtTime(7500, t0);
+          transientFilter.Q.value = 0.65;
+          source.connect(transientFilter);
+          transientFilter.connect(voiceGain);
+          voiceGain.connect(routeThroughMaster ? masterGain : audioCtx.destination);
+        }
 
         const endTime = Math.min(maxEndSec, t0 + buffer.duration);
         const entry = {
           phaseId,
           voiceId: state.gatewayVoiceId,
           source,
-          filter: voiceWarmthFilter,
+          filter: transientFilter,
           gain: voiceGain,
           startTime: t0,
           endTime,
@@ -2788,7 +2967,7 @@
 
         source.onended = () => {
           try { source.disconnect(); } catch (_) {}
-          try { voiceWarmthFilter.disconnect(); } catch (_) {}
+          if (transientFilter) { try { transientFilter.disconnect(); } catch (_) {} }
           try { voiceGain.disconnect(); } catch (_) {}
           if (trackScheduled) {
             const idx = scheduledVoiceNodes.indexOf(entry);
@@ -2807,7 +2986,7 @@
         source.start(t0);
         if (Number.isFinite(maxEndSec) && maxEndSec < t0 + buffer.duration) {
           const stopAt = Math.max(t0 + 0.05, maxEndSec);
-          voiceGain.gain.setValueAtTime(targetVol, Math.max(t0 + 0.02, stopAt - 0.15));
+          voiceGain.gain.setValueAtTime(targetVol, Math.max(t0 + 0.03, stopAt - 0.15));
           voiceGain.gain.linearRampToValueAtTime(0.0001, stopAt);
           source.stop(stopAt + 0.02);
         }
@@ -3113,28 +3292,40 @@
           transportGain.gain.exponentialRampToValueAtTime(0.0001, fadeStart + fadeDuration);
         }
 
-        // 4. Pre-decode & schedule all planned mono voice prompts + bed auto-ducking on audioCtx.currentTime
+        // 4. Sequentially decode & schedule planned mono voice prompts + bed auto-ducking on audioCtx.currentTime.
+        // Staggering uncached MP3 decodes (1 at a time) avoids the 7-way parallel decode/resample CPU & RAM burst
+        // that causes audio buffer underruns (crackling) on phones right before the first voice cue begins.
         if (wantsVoice && voicePlan.length > 0) {
-          const uniqueIds = [...new Set(voicePlan.map(item => item.phaseId))];
-          Promise.all(uniqueIds.map(id => loadGatewayVoiceBuffer(id, voiceId).then(buf => [id, buf]))).then(pairs => {
-            if (mySeq !== gatewayScheduleSeq || !state.isPlaying || !state.gatewayEnabled || !audioCtx || !masterGain) {
-              return;
-            }
-            const bufMap = new Map(pairs);
-            const curNow = audioCtx.currentTime;
-            voicePlan.forEach(item => {
-              const buf = bufMap.get(item.phaseId);
-              if (!buf) return;
-              if (item.maxEndSec <= curNow + 0.25) return;
+          (async () => {
+            for (let idx = 0; idx < voicePlan.length; idx++) {
+              if (mySeq !== gatewayScheduleSeq || !state.isPlaying || !state.gatewayEnabled || !audioCtx || !masterGain) {
+                return;
+              }
+              const item = voicePlan[idx];
+              const cacheKey = `${item.voiceId}:${item.phaseId}`;
+              const wasCached = voiceBufferCache.has(cacheKey);
+              if (idx > 0 && !wasCached) {
+                await new Promise(resolve => setTimeout(resolve, 350));
+                if (mySeq !== gatewayScheduleSeq || !state.isPlaying || !state.gatewayEnabled || !audioCtx || !masterGain) {
+                  return;
+                }
+              }
+              const buf = await loadGatewayVoiceBuffer(item.phaseId, item.voiceId);
+              if (mySeq !== gatewayScheduleSeq || !state.isPlaying || !state.gatewayEnabled || !audioCtx || !masterGain) {
+                return;
+              }
+              if (!buf) continue;
+              const curNow = audioCtx.currentTime;
+              if (item.maxEndSec <= curNow + 0.25) continue;
               const tStart = Math.max(curNow + 0.04, item.targetTime);
-              if (tStart >= item.maxEndSec - 0.25) return;
+              if (tStart >= item.maxEndSec - 0.25) continue;
               scheduleGatewayVoiceBuffer(item.phaseId, buf, {
                 startTime: tStart,
                 trackScheduled: true,
                 maxEndSec: item.maxEndSec
               });
-            });
-          });
+            }
+          })();
         }
       }
 
@@ -3182,7 +3373,7 @@
               applyGatewayPhaseMorph(lastPhase, { immediate: false, applyAudio: false });
               updateGatewayUI();
               updateTransportUI();
-              updateMediaSession();
+              updateMediaSession({ deferMs: 700 });
             }
             state.gatewayPhaseElapsedSec = Math.round(lastPhase.minutes * 60);
             updateGatewayProgressUI();
@@ -3201,7 +3392,7 @@
           showToast(`Gateway Phase: ${newPhase.name}`);
           updateGatewayUI();
           updateTransportUI();
-          updateMediaSession();
+          updateMediaSession({ deferMs: 700 });
           updateEyesClosedHUD();
         } else {
           state.gatewayPhaseElapsedSec = Math.max(0, now - phaseStart);
@@ -3475,16 +3666,26 @@
         }
       }
 
-      function toggleGatewayMode() {
-        state.gatewayEnabled = !state.gatewayEnabled;
+      function syncGatewayEnabledUI() {
         const panel = document.getElementById('panel-gateway');
         const btn = document.getElementById('btn-toggle-gateway');
         const dot = document.getElementById('gateway-active-dot');
+        if (state.gatewayEnabled) {
+          if (panel) panel.classList.remove('hidden');
+          if (btn) btn.classList.add('border-aqua/55', 'bg-forest/65', 'text-white');
+          if (dot) dot.className = 'w-2 h-2 rounded-full bg-aqua shadow-[0_0_8px_#4C944C]';
+        } else {
+          if (panel) panel.classList.add('hidden');
+          if (btn) btn.classList.remove('border-aqua/55', 'bg-forest/65', 'text-white');
+          if (dot) dot.className = 'w-2 h-2 rounded-full bg-sky/35 transition-all';
+        }
+      }
+
+      function toggleGatewayMode() {
+        state.gatewayEnabled = !state.gatewayEnabled;
+        syncGatewayEnabledUI();
 
         if (state.gatewayEnabled) {
-          panel.classList.remove('hidden');
-          btn.classList.add('border-aqua/55', 'bg-forest/65', 'text-white');
-          dot.className = 'w-2 h-2 rounded-full bg-aqua shadow-[0_0_8px_#8656CD]';
           if (state.mode !== 'hemisync') {
             switchMode('hemisync');
           }
@@ -3499,9 +3700,6 @@
               : 'Gateway Phase Markers enabled'
           );
         } else {
-          panel.classList.add('hidden');
-          btn.classList.remove('border-aqua/55', 'bg-forest/65', 'text-white');
-          dot.className = 'w-2 h-2 rounded-full bg-sky/35 transition-all';
           stopGatewaySession({ restoreAudio: state.isPlaying });
           if (state.isPlaying && state.rampEnabled) {
             state.rampStartSec = getClockSec() - state.rampElapsedSec;
@@ -3527,6 +3725,10 @@
       }
 
       function renderGatewayTimelineBar() {
+        if (state.uiViewMode === 'simple' || eyesClosedActive) {
+          advancedGatewayDomDirty = true;
+          return;
+        }
         const timelineBar = document.getElementById('gw-timeline-bar');
         if (!timelineBar) return;
         const { enabled, activeIdx } = getActiveGatewayPhaseInfo();
@@ -3553,6 +3755,11 @@
       }
 
       function renderGatewayPhaseGrid() {
+        if (state.uiViewMode === 'simple' || eyesClosedActive) {
+          advancedGatewayDomDirty = true;
+          return;
+        }
+        advancedGatewayDomDirty = false;
         const grid = document.getElementById('gw-phase-grid');
         if (!grid) return;
         grid.innerHTML = '';
@@ -3760,7 +3967,7 @@
       }
 
       function handleGatewayVoiceChange(val) {
-        state.gatewayVoiceId = VALID_VOICES.includes(val) ? val : 'female';
+        state.gatewayVoiceId = VALID_VOICES.includes(val) ? val : 'male';
         persistGatewayConfig();
         cancelAuditionVoices(0.15);
         syncGatewaySoundControlsUI();
@@ -3770,7 +3977,7 @@
             includeActiveCues: false
           });
         }
-        const meta = GATEWAY_VOICE_CATALOG[state.gatewayVoiceId] || GATEWAY_VOICE_CATALOG.female;
+        const meta = GATEWAY_VOICE_CATALOG[state.gatewayVoiceId] || GATEWAY_VOICE_CATALOG.male;
         showToast(`Guide voice: ${meta.label}`);
       }
 
@@ -3796,11 +4003,45 @@
 
         if (persist) persistUiViewMode();
         if (!isSimple) {
+          if (advancedMatrixDomDirty) renderLayerMatrix();
+          if (advancedGatewayDomDirty) updateGatewayUI();
           resizeCanvas();
           ensureVisualizerLoop();
         }
         if (notify) {
           showToast(isSimple ? 'Simple view active' : 'Advanced studio controls unlocked');
+        }
+      }
+
+      function setUiTheme(themeId, { persist = true, notify = false } = {}) {
+        const nextTheme = themeId === 'indigo' ? 'indigo' : 'forest';
+        state.uiTheme = nextTheme;
+        const isIndigo = nextTheme === 'indigo';
+        if (isIndigo) {
+          document.documentElement.dataset.theme = 'indigo';
+        } else {
+          delete document.documentElement.dataset.theme;
+        }
+
+        const btnForest = document.getElementById('btn-theme-forest');
+        const btnIndigo = document.getElementById('btn-theme-indigo');
+        if (btnForest && btnIndigo) {
+          btnForest.setAttribute('aria-pressed', String(!isIndigo));
+          btnIndigo.setAttribute('aria-pressed', String(isIndigo));
+          const activeCls = 'px-2.5 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer flex items-center gap-1.5 bg-forest/75 text-white border border-aqua/45';
+          const idleCls = 'px-2.5 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer flex items-center gap-1.5 text-sky/75 hover:text-mist border border-transparent';
+          btnForest.className = isIndigo ? idleCls : activeCls;
+          btnIndigo.className = isIndigo ? activeCls : idleCls;
+        }
+
+        if (!eyesClosedActive) {
+          const palette = THEME_PALETTES[nextTheme] || THEME_PALETTES.forest;
+          setThemeColor(palette.abyssHex);
+        }
+        if (persist) persistUiTheme();
+        if (notify) {
+          const palette = THEME_PALETTES[nextTheme] || THEME_PALETTES.forest;
+          showToast(`Palette: ${palette.label}`);
         }
       }
 
@@ -4247,6 +4488,11 @@
       }
 
       function renderLayerMatrix() {
+        if (state.uiViewMode === 'simple' || eyesClosedActive) {
+          advancedMatrixDomDirty = true;
+          return;
+        }
+        advancedMatrixDomDirty = false;
         const container = document.getElementById('layer-matrix-body');
         container.innerHTML = '';
 
@@ -4423,7 +4669,7 @@
           if (ecBtn) {
             ecBtn.className = 'px-3.5 py-2.5 rounded-xl text-xs font-medium flex items-center gap-2 transition-all active:scale-95 cursor-pointer bg-panel hover:bg-forest/80 border border-aqua/50 text-white shadow-md shadow-abyss/50';
           }
-          statusDot.className = 'w-2 h-2 rounded-full bg-aqua shadow-[0_0_8px_#8656CD] animate-soft-pulse';
+          statusDot.className = 'w-2 h-2 rounded-full bg-aqua shadow-[0_0_8px_#4C944C] animate-soft-pulse';
           const { activePhase } = getActiveGatewayPhaseInfo();
           if (state.gatewayEnabled && activePhase) {
             statusText.textContent = `GATEWAY · ${activePhase.short.toUpperCase()}`;
@@ -4809,13 +5055,17 @@
 
         exitImmersiveFullscreen();
         document.documentElement.classList.remove('eyes-closed-blackout');
-        setThemeColor('#080a17');
+        setThemeColor((THEME_PALETTES[state.uiTheme] || THEME_PALETTES.forest).abyssHex);
         overlay.classList.add('hidden');
         overlay.classList.remove('flex', 'ec-dimmed');
         document.body.style.overflow = '';
 
         if (!state.isPlaying) {
           releaseWakeLock();
+        }
+        if (state.uiViewMode !== 'simple') {
+          if (advancedMatrixDomDirty) renderLayerMatrix();
+          if (advancedGatewayDomDirty) updateGatewayUI();
         }
         ensureVisualizerLoop();
       }
@@ -4862,10 +5112,11 @@
         // Advance phase faster when playing, slow ambient drift in standby
         animTime += dt * (state.isPlaying ? 1.0 : 0.22);
 
+        const pal = THEME_PALETTES[state.uiTheme] || THEME_PALETTES.forest;
         ctx.clearRect(0, 0, w, h);
 
         // Subtle horizontal center guideline
-        ctx.strokeStyle = 'rgba(201, 141, 216, 0.14)';
+        ctx.strokeStyle = pal.guideLine;
         ctx.lineWidth = 1;
         ctx.beginPath();
         ctx.moveTo(0, midY);
@@ -4904,16 +5155,16 @@
           else ctx.lineTo(x, y);
         }
         const envGrad = ctx.createLinearGradient(0, 0, w, 0);
-        envGrad.addColorStop(0, 'rgba(60, 55, 190, 0.35)');
-        envGrad.addColorStop(0.5, 'rgba(134, 86, 205, 0.82)');
-        envGrad.addColorStop(1, 'rgba(230, 198, 225, 0.42)');
+        envGrad.addColorStop(0, pal.envStart);
+        envGrad.addColorStop(0.5, pal.envMid);
+        envGrad.addColorStop(1, pal.envEnd);
         ctx.strokeStyle = envGrad;
         ctx.lineWidth = 2.5;
         ctx.stroke();
 
-        // 2. Left Ear Wave (#3C37BE Indigo with soft luminous glow)
+        // 2. Left Ear Wave with soft luminous glow
         ctx.save();
-        ctx.shadowColor = 'rgba(60, 55, 190, 0.75)';
+        ctx.shadowColor = pal.leftGlow;
         ctx.shadowBlur = 7;
         ctx.beginPath();
         for (let i = 0; i <= points; i++) {
@@ -4923,12 +5174,12 @@
           if (i === 0) ctx.moveTo(x, y);
           else ctx.lineTo(x, y);
         }
-        ctx.strokeStyle = 'rgba(60, 55, 190, 0.96)';
+        ctx.strokeStyle = pal.leftStroke;
         ctx.lineWidth = 1.8;
         ctx.stroke();
         ctx.restore();
 
-        // 3. Right Ear Wave (#C98DD8 Orchid)
+        // 3. Right Ear Wave
         ctx.beginPath();
         for (let i = 0; i <= points; i++) {
           const x = (i / points) * w;
@@ -4937,7 +5188,7 @@
           if (i === 0) ctx.moveTo(x, y);
           else ctx.lineTo(x, y);
         }
-        ctx.strokeStyle = 'rgba(201, 141, 216, 0.88)';
+        ctx.strokeStyle = pal.rightStroke;
         ctx.lineWidth = 1.7;
         ctx.stroke();
 
@@ -4952,8 +5203,10 @@
 
       function init() {
         loadUiViewMode();
+        loadUiTheme();
         loadCustomPresets();
         loadGatewayConfig();
+        setUiTheme(state.uiTheme, { persist: false, notify: false });
         setUiViewMode(state.uiViewMode, { persist: false, notify: false });
         renderBrainwaveCards();
         syncStandardControlsUI();
@@ -4966,6 +5219,7 @@
 
         // Sync Gateway Controls
         document.getElementById('gw-automorph-toggle').checked = state.gatewayAutoMorph;
+        syncGatewayEnabledUI();
         syncGatewaySoundControlsUI();
         updateGatewayUI();
 
@@ -4975,6 +5229,14 @@
         });
         document.getElementById('btn-view-advanced').addEventListener('click', () => {
           if (state.uiViewMode !== 'advanced') setUiViewMode('advanced', { persist: true, notify: true });
+        });
+
+        // Forest / Indigo Colour Palette Switch (Advanced View)
+        document.getElementById('btn-theme-forest').addEventListener('click', () => {
+          if (state.uiTheme !== 'forest') setUiTheme('forest', { persist: true, notify: true });
+        });
+        document.getElementById('btn-theme-indigo').addEventListener('click', () => {
+          if (state.uiTheme !== 'indigo') setUiTheme('indigo', { persist: true, notify: true });
         });
 
         // Mode Tabs
@@ -5274,7 +5536,7 @@
           state.gatewayPhases = JSON.parse(JSON.stringify(DEFAULT_GATEWAY_PHASES));
           state.gatewayAutoMorph = true;
           state.gatewayDeliveryMode = 'voice_only';
-          state.gatewayVoiceId = 'female';
+          state.gatewayVoiceId = 'male';
           state.gatewayCueStyle = 'warm_bell';
           state.gatewayCueVol = 0.35;
           state.gatewayVoiceVol = 0.40;
